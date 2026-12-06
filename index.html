@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta web · 1007 Dance Studio</title>
+<meta name="description" content="1007 Dance Studio — Ballet, Contemporáneo, Jazz, Hip-Hop, Acrodance, Aro y Trapecio, Danza Aérea y Capoeira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0b0c; --ink2:#161214; --cream:#f5eee6; --cream2:#ebe1d6;
+  --gold:#c9a86a; --gold2:#e6cf9c; --gold3:#8e7240;
+  --magenta:#c2457f; --magenta2:#e46aa8; --pink:#f29cc4; --blush:#f9e4ee; --rose:#ffd3e6; --mute:#8b8085;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Montserrat',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{background:radial-gradient(900px 600px at 100% 15%,rgba(194,69,127,.18),transparent 70%),radial-gradient(800px 600px at 0% 55%,rgba(194,69,127,.14),transparent 70%),radial-gradient(900px 700px at 100% 85%,rgba(194,69,127,.16),transparent 70%),var(--ink);color:var(--cream);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--magenta);color:#fff}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.gold-text{background:linear-gradient(100deg,var(--magenta),var(--pink) 30%,var(--gold2) 50%,var(--pink) 70%,var(--magenta));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--pink)}
+.num{font-family:var(--serif);font-style:italic;color:var(--magenta2);font-size:1.05rem;letter-spacing:.02em}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
+h2 em,h1 em{font-style:italic;color:var(--pink)}
+.lead{font-size:1.05rem;color:#cfc4bd;max-width:54ch;font-weight:300}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.7em;padding:1.05em 1.8em;border-radius:999px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;overflow:hidden;transition:color .4s var(--ease),transform .3s var(--ease);isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn-gold{background:linear-gradient(120deg,var(--magenta),var(--magenta2) 55%,var(--pink));color:#fff;box-shadow:0 10px 30px -10px rgba(228,106,168,.7)}
+.btn-gold::before{background:var(--gold2)}.btn-gold:hover{color:var(--ink)}
+.btn-line{border:1px solid rgba(245,238,230,.35)}
+.btn-line{border-color:rgba(242,156,196,.55)}.btn-line::before{background:var(--pink)}.btn-line:hover{color:var(--ink)}
+.btn .arr{transition:transform .4s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
+section{position:relative}
+.sec{padding:clamp(5rem,11vw,9rem) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(2.5rem,5vw,4rem);flex-wrap:wrap}
+.sec-head .meta{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem}
+.sec-head .meta .line{width:48px;height:1px;background:var(--magenta2)}
+.link-u{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;position:relative;padding-bottom:4px;color:var(--pink)}
+.link-u::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform-origin:right;transform:scaleX(1);transition:transform .5s var(--ease)}
+.link-u:hover::after{animation:uline .7s var(--ease)}
+@keyframes uline{0%{transform:scaleX(1);transform-origin:right}50%{transform:scaleX(0);transform-origin:right}51%{transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}.rv-d4{transition-delay:.4s}
+.clip{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.clip.in{clip-path:inset(0 0 0 0)}
+.clip img{transform:scale(1.25);transition:transform 1.8s var(--ease)}
+.clip.in img{transform:scale(1)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.split.in .w>span{transform:none}
+
+/* preloader */
+#loader{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 45%,#3a0f24,var(--ink) 65%);display:grid;place-items:center;transition:clip-path 1.1s var(--ease) .1s;clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+.ld-inner{text-align:center}
+.ld-logo{width:120px;height:120px;border-radius:50%;margin:0 auto 1.4rem;overflow:hidden;box-shadow:0 0 0 1px rgba(201,168,106,.4),0 0 60px rgba(201,168,106,.25);animation:ldpulse 1.6s var(--ease) infinite alternate}
+@keyframes ldpulse{from{transform:scale(.94)}to{transform:scale(1.03)}}
+.ld-txt{font-size:.75rem;letter-spacing:.6em;color:var(--pink);display:flex;gap:.2em;justify-content:center}
+.ld-txt span{opacity:0;animation:ldin .6s var(--ease) forwards}
+@keyframes ldin{to{opacity:1}}
+.ld-bar{width:180px;height:1px;background:rgba(201,168,106,.2);margin:1.4rem auto 0;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--magenta),var(--pink));animation:ldbar 1.4s var(--ease) forwards}
+@keyframes ldbar{to{width:100%}}
+
+/* cursor */
+.cur,.cur-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%}
+.cur{width:38px;height:38px;border:1px solid var(--pink);transition:width .35s var(--ease),height .35s var(--ease),background .35s;translate:-50% -50%}
+.cur.big{width:84px;height:84px;background:rgba(242,156,196,.25);border-color:var(--pink)}
+.cur-dot{width:6px;height:6px;background:var(--magenta2);translate:-50% -50%}
+@media (hover:none){.cur,.cur-dot{display:none}}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--magenta),var(--gold));z-index:200}
+
+/* top strip */
+.strip{background:var(--magenta);color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.6rem 1rem;font-weight:500}
+.strip a{border-bottom:1px solid rgba(255,255,255,.6)}
+
+/* nav */
+header{position:sticky;top:0;z-index:100;transition:transform .5s var(--ease),background .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(13,11,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,156,196,.2)}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand img{width:46px;height:46px;border-radius:50%;transition:transform 1s var(--ease)}
+.brand:hover img{transform:rotate(360deg)}
+.brand b{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:.02em;display:block;line-height:1}
+.brand small{font-size:.58rem;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+.menu{display:flex;gap:1.8rem;align-items:center}
+.menu a:not(.btn){font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;position:relative;color:#ddd3cc}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.menu a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.menu .btn{padding:.85em 1.4em}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--cream);transition:transform .45s var(--ease),opacity .3s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:28px}
+.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1060px){
+  .burger{display:block;z-index:120}
+  .menu{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;gap:1.4rem;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .8s var(--ease);z-index:110}
+  .open .menu{clip-path:circle(150% at calc(100% - 40px) 40px)}
+  .menu a:not(.btn){font-family:var(--serif);font-size:2rem;letter-spacing:0;text-transform:none}
+}
+
+/* hero */
+.hero{min-height:calc(100svh - 110px);display:grid;align-items:end;overflow:hidden;padding:0 0 clamp(2.5rem,6vw,5rem)}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg img{width:100%;height:120%;object-fit:cover;object-position:center 35%;transform:scale(1.15);animation:heroZoom 2.4s var(--ease) 1.2s forwards;filter:saturate(1.05)}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,12,.55) 0%,rgba(13,11,12,.15) 35%,rgba(13,11,12,.85) 85%,var(--ink) 100%),radial-gradient(80% 60% at 15% 90%,rgba(194,69,127,.55),transparent 70%)}
+.hero h1{font-size:clamp(3.2rem,9.2vw,8.6rem);max-width:13ch;margin:1.2rem 0 1.6rem}
+.hero-row{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.hero .ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.hero-side{text-align:right}
+.hero-side .dcs{font-size:.8rem;letter-spacing:.55em;color:var(--pink);font-weight:500}
+.scroll-ind{display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:1.4rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.scroll-ind i{width:1px;height:54px;background:rgba(201,168,106,.25);position:relative;overflow:hidden}
+.scroll-ind i::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--gold);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+
+/* marquee */
+.marquee{overflow:hidden;padding:1.4rem 0;background:linear-gradient(90deg,var(--magenta),var(--magenta2),var(--magenta));transform:rotate(-1.2deg);margin:0 -2vw;box-shadow:0 20px 50px -20px rgba(194,69,127,.7)}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.8rem);font-style:italic;padding:0 1.6rem;white-space:nowrap;display:flex;align-items:center;gap:3.2rem}
+.mq-track span{color:#fff}.mq-track span::after{content:"✦";font-style:normal;font-size:.55em;color:var(--rose)}
+.mq-track span:nth-child(odd){color:var(--rose)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid rgba(201,168,106,.15)}
+.stat{padding:3rem 1.5rem;border-right:1px solid rgba(201,168,106,.15)}
+.stat:last-child{border-right:0}
+.stat{transition:background .5s}.stat:hover{background:rgba(194,69,127,.1)}.stat b{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,5.5vw,4.8rem);line-height:1;display:block}
+.stat p{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:.8rem;max-width:22ch}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid rgba(201,168,106,.15)}}
+
+/* disciplinas */
+.disc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+@media (max-width:1000px){.disc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.disc-grid{grid-template-columns:1fr}.card{aspect-ratio:4/3.4}.gal{columns:2}.show-thumbs div{width:120px}.stat{padding:2rem 1rem}}
+.card{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4.1;background:var(--ink2);transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{box-shadow:0 30px 60px -20px rgba(178,58,118,.45)}
+.card .ph{position:absolute;inset:0}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s}
+.card:hover .ph img{transform:scale(1.08)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(13,11,12,.92))}
+.card .icon{position:absolute;top:1rem;right:1rem;width:58px;height:58px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(245,238,230,.15);transition:transform .8s var(--ease)}
+.card:hover .icon{transform:rotate(-18deg) scale(1.1)}
+.card .icon img{width:100%;height:100%;object-fit:cover}
+.card .body{position:absolute;left:0;right:0;bottom:0;padding:1.4rem}
+.card .body small{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.card h3{font-size:2rem;margin:.3rem 0 .4rem}
+.card p{font-size:.86rem;color:#cbbfb8;font-weight:300;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s}
+.card:hover p,.card:focus-within p{max-height:8em;opacity:1}
+@media (hover:none){.card p{max-height:none;opacity:1}}
+
+/* estudio */
+.studio{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+@media (max-width:900px){.studio{grid-template-columns:1fr}}
+.studio-imgs{position:relative;height:clamp(460px,52vw,640px)}
+.studio-imgs .a{position:absolute;left:0;top:0;width:78%;height:62%;border-radius:18px;overflow:hidden}
+.studio-imgs .b{position:absolute;right:0;bottom:0;width:58%;height:52%;border-radius:18px;overflow:hidden;box-shadow:0 0 0 8px var(--ink)}
+.studio-imgs img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:8%;bottom:6%;width:132px;height:132px;z-index:3}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge .c{position:absolute;inset:34%;border-radius:50%;overflow:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.2;border-left:2px solid var(--magenta2);padding-left:1.4rem;margin:2rem 0;color:var(--pink)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;margin:2rem 0}
+.feat div{border-top:1px solid rgba(201,168,106,.25);padding-top:.9rem;font-size:.9rem;color:#d8cdc6}
+.feat b{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:500;color:var(--cream)}
+
+/* horario */
+.light{background:linear-gradient(180deg,var(--blush),var(--rose));color:var(--ink)}
+.light .lead{color:#5b5054}
+.light .eyebrow{color:var(--magenta)}
+.light h2 em{color:var(--magenta)}
+.light .link-u{color:var(--magenta)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab{padding:.7em 1.3em;border-radius:999px;border:1px solid rgba(13,11,12,.2);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:all .35s var(--ease)}
+.tab:hover{border-color:var(--magenta);color:var(--magenta)}
+.tab.on{background:var(--magenta);color:#fff;border-color:var(--magenta)}
+.sched-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;align-items:start}
+@media (max-width:900px){.sched-wrap{grid-template-columns:1fr}.sched-img{position:relative;top:0;aspect-ratio:4/3}}
+.sched-wrap>*{min-width:0}
+@media (max-width:540px){.sched li{grid-template-columns:56px 1fr;}.sched span{grid-column:2;justify-self:start}.sched b{font-size:1.3rem}}
+.sched{list-style:none}
+.sched li{display:grid;grid-template-columns:120px 1fr auto;gap:1rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid rgba(13,11,12,.12);opacity:0;transform:translateX(-20px);animation:slin .6s var(--ease) forwards;transition:padding .4s var(--ease),background .4s}
+.sched li:hover{padding-left:.8rem;background:rgba(178,58,118,.06)}
+@keyframes slin{to{opacity:1;transform:none}}
+.sched time{font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}
+.sched b{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+.sched span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:.35em .9em;border-radius:999px;background:rgba(194,69,127,.16);color:var(--magenta);font-weight:600;white-space:nowrap}
+.sched-note{font-size:.78rem;color:#7a6e72;margin-top:1rem;font-style:italic}
+.sched-img{border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:110px}
+.sched-img img{width:100%;height:100%;object-fit:cover}
+
+/* ruta */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.steps{grid-template-columns:1fr}}
+.step{padding:2rem 1.6rem 2.4rem;border-left:1px solid rgba(201,168,106,.2);position:relative;transition:background .5s}
+.step:hover{background:linear-gradient(180deg,rgba(178,58,118,.12),transparent)}
+.step .n{font-family:var(--serif);font-size:4.2rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--pink);transition:color .5s}
+.step:hover .n{color:var(--pink)}
+.step h3{font-size:1.7rem;margin:1rem 0 .5rem}
+.step small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--magenta2)}
+.step p{font-size:.9rem;color:#c9beb7;font-weight:300;margin-top:.6rem}
+
+/* logros */
+.wins{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+@media (max-width:900px){.wins{grid-template-columns:1fr}}
+.wins-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/12;max-height:680px}
+.wins-img img{width:100%;height:100%;object-fit:cover}
+.trophy{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.trophy div{flex:1 1 160px;padding:1.3rem;border:1px solid rgba(201,168,106,.25);border-radius:14px;transition:transform .5s var(--ease),border-color .5s}
+.trophy div:hover{transform:translateY(-6px);border-color:var(--pink);background:rgba(194,69,127,.12)}
+.trophy b{font-family:var(--serif);font-size:1.6rem;font-weight:500;display:block;color:var(--gold2)}
+.trophy span{font-size:.8rem;color:#bdb1ab}
+
+/* show */
+.show{min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:6rem 0}
+.show-bg{position:absolute;inset:-10% 0;z-index:-1}
+.show-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+.show-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,12,.95) 0%,rgba(60,12,36,.6) 50%,rgba(194,69,127,.25) 100%)}
+.show-card{max-width:620px}
+.show-card h2{font-size:clamp(3.6rem,9vw,7.5rem);letter-spacing:.04em}
+.show-card .inv{font-family:var(--sans);font-weight:300;letter-spacing:.5em;font-size:clamp(1rem,2vw,1.4rem);display:inline-block;transform:scaleX(-1);color:#fff;margin:.4rem 0 .2rem}
+.show-card .sub{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+.countdown{display:flex;gap:1rem;margin:2.4rem 0}
+.countdown div{min-width:86px;padding:1rem .6rem;text-align:center;border:1px solid rgba(242,156,196,.5);border-radius:14px;backdrop-filter:blur(8px);background:rgba(13,11,12,.35)}
+.countdown b{font-family:var(--serif);font-size:2.6rem;font-weight:500;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.countdown small{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.tba{display:inline-block;margin:2rem 0;padding:.9rem 1.4rem;border:1px dashed rgba(201,168,106,.5);border-radius:12px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.show-meta{display:flex;gap:2rem;flex-wrap:wrap;font-size:.85rem;color:#d4c8c1;margin-bottom:2rem}
+.show-meta b{display:block;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.show-thumbs{position:absolute;right:4vw;bottom:8vh;display:flex;gap:1rem}
+.show-thumbs div{width:150px;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .6s var(--ease)}
+.show-thumbs div:hover{transform:rotate(0) scale(1.06)}
+.show-thumbs img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.show-thumbs{position:static;margin-top:2rem}}
+
+/* frases */
+.phrases{overflow:hidden;padding:clamp(5rem,10vw,8rem) 0;background:linear-gradient(160deg,#3a0f24,#16070f 60%)}
+.ph-row{display:flex;gap:1.4rem;will-change:transform}
+.phrase{flex:0 0 clamp(300px,38vw,520px);aspect-ratio:16/11;border-radius:20px;overflow:hidden;position:relative;isolation:isolate;display:flex;align-items:end;padding:2rem}
+.phrase::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 30%,rgba(194,69,127,.55));pointer-events:none}.phrase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(.55);transition:transform 1.2s var(--ease),filter .8s}
+.phrase:hover img{transform:scale(1.06);filter:brightness(.4)}
+.phrase p{position:relative;font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1}
+.phrase small{position:absolute;top:1.4rem;left:2rem;z-index:1;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+
+/* galeria */
+.gal{columns:4 260px;column-gap:1rem}
+.gal figure{break-inside:avoid;margin-bottom:1rem;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
+.gal img{width:100%;transition:transform 1s var(--ease),filter .6s}
+.gal figure:hover img{transform:scale(1.05);filter:brightness(.7)}
+.gal figure::after{content:"+";position:absolute;inset:auto auto 1rem 1rem;width:40px;height:40px;border-radius:50%;background:var(--magenta2);color:#fff;display:grid;place-items:center;font-size:1.4rem;transform:scale(0);transition:transform .45s var(--ease)}
+.gal figure:hover::after{transform:scale(1)}
+.lb{position:fixed;inset:0;background:rgba(13,11,12,.94);z-index:500;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:90vw;max-height:86vh;border-radius:10px;transform:scale(.92);transition:transform .6s var(--ease)}
+.lb.on img{transform:none}
+.lb button{position:absolute;font-size:2rem;width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,168,106,.4);color:var(--gold2);transition:background .3s}
+.lb button:hover{background:rgba(201,168,106,.15)}
+.lb .x{top:2rem;right:2rem}.lb .pv{left:2rem;top:50%;translate:0 -50%}.lb .nx{right:2rem;top:50%;translate:0 -50%}
+.ig-row{display:flex;justify-content:space-between;align-items:center;margin-top:2.4rem;flex-wrap:wrap;gap:1rem}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(2rem,6vw,6rem)}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid rgba(13,11,12,.15)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.65rem);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid rgba(13,11,12,.25);position:relative;transition:transform .5s var(--ease),background .4s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;translate:-50% -50%}
+.faq summary i::after{transform:rotate(90deg);transition:transform .5s var(--ease)}
+.faq details[open] summary i{transform:rotate(180deg);background:var(--magenta);color:#fff;border-color:var(--magenta)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .ans{overflow:hidden;height:0;transition:height .55s var(--ease)}
+.faq .ans p{padding:0 0 1.6rem;color:#5b5054;max-width:60ch}
+
+/* cta */
+.cta{min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0;z-index:-1}
+.cta-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35)}
+.cta-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(194,69,127,.5),transparent),linear-gradient(180deg,var(--ink),transparent 30%,transparent 70%,var(--ink))}
+.cta h2{font-size:clamp(3rem,8.5vw,7.6rem);max-width:12ch;margin:1.4rem auto}
+.cta .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.big-logo{width:110px;height:110px;margin:0 auto;border-radius:50%;overflow:hidden;animation:float 5s ease-in-out infinite;box-shadow:0 0 80px rgba(201,168,106,.35)}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* footer */
+footer{border-top:1px solid rgba(201,168,106,.18);padding:5rem 0 2rem}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr 1fr}}
+footer h4{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);margin-bottom:1.2rem;font-weight:600}
+footer ul{list-style:none;display:grid;gap:.6rem}
+footer li a{font-size:.9rem;color:#c8bdb6;transition:color .3s,padding .3s var(--ease)}
+footer li a:hover{color:var(--gold2);padding-left:6px}
+.f-big{font-family:var(--serif);font-size:clamp(5rem,22vw,20rem);line-height:.8;text-align:center;margin-top:4rem;letter-spacing:-.02em;user-select:none}
+.f-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:var(--mute);margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(201,168,106,.12)}
+.socials{display:flex;gap:.7rem;margin-top:1.4rem}
+.socials a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,168,106,.35);display:grid;place-items:center;transition:background .4s,transform .4s var(--ease)}
+.socials a:hover{background:var(--magenta2);color:#fff;transform:translateY(-4px)}
+.socials svg{width:18px;height:18px}
+
+/* whatsapp float */
+.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:90;width:58px;height:58px;border-radius:50%;background:var(--magenta);display:grid;place-items:center;box-shadow:0 10px 30px rgba(178,58,118,.5);transition:transform .4s var(--ease)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--magenta);animation:ping 2s var(--ease) infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.wa:hover{transform:scale(1.1) rotate(-8deg)}
+.wa svg{width:26px;height:26px;fill:#fff}
+
+
+/* videos */
+.vids{background:linear-gradient(180deg,transparent,rgba(194,69,127,.12) 40%,transparent)}
+.v-track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc((100vw - min(1240px,92vw))/2) 1.5rem;scroll-padding-left:calc((100vw - min(1240px,92vw))/2);scrollbar-width:none;cursor:grab}
+.v-track::-webkit-scrollbar{display:none}
+.v-track.drag{cursor:grabbing;scroll-snap-type:none}
+.vcard{flex:0 0 clamp(220px,22vw,290px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start;isolation:isolate;box-shadow:0 0 0 1px rgba(242,156,196,.25);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.vcard:hover{transform:translateY(-10px);box-shadow:0 0 0 2px var(--magenta2),0 30px 60px -20px rgba(228,106,168,.7)}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease),filter .6s;user-select:none;-webkit-user-drag:none}
+.vcard:hover img{transform:scale(1.1);filter:saturate(1.2)}
+.vcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,11,12,.25),transparent 30%,transparent 50%,rgba(60,12,36,.92))}
+.vcard .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:70px;height:70px;border-radius:50%;background:rgba(228,106,168,.9);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.vcard .play::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--pink);animation:ping 2s var(--ease) infinite}
+.vcard:hover .play{transform:scale(1.15)}
+.vcard .play svg{width:24px;height:24px;fill:#fff;margin-left:4px}
+.vcard .vt{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;text-align:left}
+.vcard .vt small{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+.vcard .vt b{display:block;font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.05;margin-top:.3rem}
+.vcard .tag{position:absolute;top:1rem;left:1rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:.4em .8em;border-radius:999px;background:rgba(13,11,12,.55);backdrop-filter:blur(6px);display:flex;gap:.4em;align-items:center}
+.vcard .tag i{width:6px;height:6px;border-radius:50%;background:var(--magenta2);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.v-nav{display:flex;gap:.6rem}
+.v-nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(242,156,196,.5);font-size:1.2rem;color:var(--pink);transition:background .35s,color .35s}
+.v-nav button:hover{background:var(--magenta2);color:#fff}
+.vm{position:fixed;inset:0;z-index:600;background:rgba(20,6,13,.92);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+.vm.on{opacity:1;pointer-events:auto}
+.vm .box{width:min(640px,90vw);aspect-ratio:1;max-height:86vh;border-radius:20px;overflow:hidden;background:#fff;transform:translateY(30px) scale(.95);transition:transform .6s var(--ease);box-shadow:0 0 0 2px var(--magenta2),0 40px 100px rgba(194,69,127,.5)}
+.vm.on .box{transform:none}
+.vm iframe{width:100%;height:100%;border:0}
+.vm .x{position:absolute;top:1.5rem;right:1.5rem;width:56px;height:56px;border-radius:50%;border:1px solid var(--pink);color:var(--pink);font-size:2rem}
+.vm .x:hover{background:var(--magenta2);color:#fff}
+
+
+/* hero video collage */
+.hero-vids{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 10px;overflow:hidden;background:var(--ink)}
+.hv{position:relative;border-radius:18px;overflow:hidden;clip-path:inset(100% 0 0 0 round 18px);transition:clip-path 1.6s var(--ease)}
+.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2.4s var(--ease)}
+.ready .hv{clip-path:inset(0 0 0 0 round 18px)}
+.ready .hv video{transform:scale(1)}
+.hv:nth-child(1){margin:-6vh 0 6vh;transition-delay:.1s}.hv:nth-child(2){margin:4vh 0 -4vh;transition-delay:.25s}
+.hv:nth-child(3){margin:-10vh 0 10vh;transition-delay:.4s}.hv:nth-child(4){margin:2vh 0 -2vh;transition-delay:.55s}
+.hv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(194,69,127,.18),rgba(13,11,12,.25))}
+.hero-vids::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,12,.5) 0%,rgba(13,11,12,.15) 30%,rgba(13,11,12,.8) 78%,var(--ink) 100%),radial-gradient(80% 60% at 15% 90%,rgba(194,69,127,.55),transparent 70%)}
+@media (max-width:760px){.hero-vids{grid-template-columns:repeat(2,1fr)}.hv:nth-child(n+3){display:none}}
+.rec{position:absolute;top:1.2rem;right:1.4rem;z-index:2;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;display:flex;gap:.5em;align-items:center;color:#fff;font-weight:600}
+.rec i{width:8px;height:8px;border-radius:50%;background:#ff3b6b;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* film strip */
+.film-sec{overflow:hidden;padding-bottom:clamp(5rem,10vw,8rem)}
+.film{position:relative;background:#050405;padding:34px 0;margin:1.4rem 0;box-shadow:0 30px 80px -30px rgba(194,69,127,.6)}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background-image:radial-gradient(circle at 50% 50%,transparent 0,transparent 0),linear-gradient(90deg,transparent 0 8px,rgba(245,238,230,.85) 8px 26px,transparent 26px 36px);background-size:36px 14px;border-radius:3px;opacity:.85}
+.film::before{top:10px}.film::after{bottom:10px}
+.film.r1{transform:rotate(-2.5deg)}.film.r2{transform:rotate(1.8deg)}
+.f-row{display:flex;gap:14px;width:max-content;will-change:transform}
+.frame{flex:0 0 clamp(220px,24vw,330px);aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:#111}
+.frame video{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05);transition:transform 1s var(--ease),filter .6s}
+.frame:hover video{transform:scale(1.08);filter:saturate(1.35)}
+.frame::after{content:attr(data-n);position:absolute;left:.7rem;bottom:.5rem;font-size:.6rem;letter-spacing:.2em;color:var(--rose);font-weight:600;text-shadow:0 1px 6px #000}
+.frame .pl{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(194,69,127,.35);transition:opacity .4s}
+.frame:hover .pl{opacity:1}
+.frame .pl span{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;transform:scale(.6);transition:transform .5s var(--ease)}
+.frame:hover .pl span{transform:scale(1)}
+.frame .pl svg{width:22px;height:22px;fill:var(--magenta);margin-left:3px}
+.vm .box{background:#000}
+.vm video{width:100%;height:100%;object-fit:cover}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv,.split .w>span{opacity:1;transform:none}.clip{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld-inner">
+  <div class="ld-logo"><img src="logo.jpg" alt=""></div>
+  <div class="ld-txt"><span style="animation-delay:.1s">D</span><span style="animation-delay:.15s">I</span><span style="animation-delay:.2s">E</span><span style="animation-delay:.25s">Z</span>&nbsp;<span style="animation-delay:.35s">•</span>&nbsp;<span style="animation-delay:.45s">C</span><span style="animation-delay:.5s">E</span><span style="animation-delay:.55s">R</span><span style="animation-delay:.6s">O</span>&nbsp;<span style="animation-delay:.7s">•</span>&nbsp;<span style="animation-delay:.8s">S</span><span style="animation-delay:.85s">I</span><span style="animation-delay:.9s">E</span><span style="animation-delay:.95s">T</span><span style="animation-delay:1s">E</span></div>
+  <div class="ld-bar"><i></i></div>
+</div></div>
+
+<style>.prop{position:fixed;left:1.2rem;bottom:1.2rem;z-index:95;display:flex;gap:.6em;align-items:center;padding:.65em 1.1em;border-radius:999px;background:rgba(13,11,12,.82);backdrop-filter:blur(10px);border:1px solid rgba(242,156,196,.5);font-size:.72rem;letter-spacing:.06em;color:#f5eee6}.prop b{color:#f29cc4;font-weight:600}.prop i{width:7px;height:7px;border-radius:50%;background:#e46aa8}</style>
+<div class="prop"><i></i><span><b>Propuesta de diseño</b> · borrador, no es el sitio oficial</span></div>
+<div class="cur"></div><div class="cur-dot"></div>
+<div id="prog"></div>
+
+<div class="strip">✦ Próxima función: <b>GÉNESIS · Inversa</b> — <a href="#show">Ver detalles</a> ✦</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="logo.jpg" alt="Logo 1007 Dance Studio"><span><b>1007</b><small>Dance Studio</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#disciplinas">Disciplinas</a>
+      <a href="#estudio">El estudio</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#ruta">Niveles</a>
+      <a href="#show">Shows</a>
+      <a href="#videos">Videos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto" class="btn btn-gold magnet">Clase muestra</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menú"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-vids">
+    <div class="hv"><video data-v="h1" muted loop playsinline autoplay preload="auto"></video></div>
+    <div class="hv"><video data-v="h2" muted loop playsinline autoplay preload="auto"></video></div>
+    <div class="hv"><video data-v="h3" muted loop playsinline autoplay preload="auto"></video></div>
+    <div class="hv"><video data-v="h4" muted loop playsinline autoplay preload="auto"></video></div>
+  </div>
+  <span class="rec"><i></i>En vivo desde el estudio</span>
+  <div class="wrap">
+    <div class="hero-row">
+      <div>
+        <p class="eyebrow rv">Ballet · Contemporáneo · Jazz · Hip-Hop · Aéreos</p>
+        <h1 class="split">Amor por la técnica, <em>pasión</em> por la danza.</h1>
+        <p class="lead rv rv-d2">Un estudio para bailar en serio y con el corazón: desde tu primer plié hasta volar en telas, aro y trapecio. Clases para niñas, niños, jóvenes y adultos.</p>
+        <div class="ctas rv rv-d3">
+          <a href="#contacto" class="btn btn-gold magnet">Agenda tu clase muestra <span class="arr">→</span></a>
+          <a href="#horarios" class="btn btn-line magnet">Ver horarios</a>
+        </div>
+      </div>
+      <div class="hero-side rv rv-d4">
+        <p class="dcs">DIEZ • CERO • SIETE</p>
+        <a href="#marquee" class="scroll-ind">Desliza<i></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div style="overflow:hidden;padding:1.6rem 0"><div class="marquee" id="marquee"><div class="mq-track">
+  <span>Ballet</span><span>Danza Contemporánea</span><span>Jazz</span><span>Hip-Hop</span><span>Acrodance</span><span>Aro y Trapecio</span><span>Danza Aérea</span><span>Capoeira</span><span>Show Performance</span>
+  <span>Ballet</span><span>Danza Contemporánea</span><span>Jazz</span><span>Hip-Hop</span><span>Acrodance</span><span>Aro y Trapecio</span><span>Danza Aérea</span><span>Capoeira</span><span>Show Performance</span>
+</div></div></div>
+
+<!-- STATS -->
+<div class="wrap stats">
+  <div class="stat rv"><b class="gold-text"><span class="count" data-to="9">0</span></b><p>Disciplinas bajo un mismo techo</p></div>
+  <div class="stat rv rv-d1"><b class="gold-text"><span class="count" data-to="1580" data-plus="1">0</span></b><p>Personas en nuestra comunidad #1007DanceLovers</p></div>
+  <div class="stat rv rv-d2"><b class="gold-text">2026</b><p>Campeonas en “Unidos por la Danza”</p></div>
+  <div class="stat rv rv-d3"><b class="gold-text"><span class="count" data-to="3">0</span></b><p>Áreas: piso, aéreos y acrobacia</p></div>
+</div>
+
+<!-- DISCIPLINAS -->
+<section class="sec" id="disciplinas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="meta rv"><span class="num">N° 01</span><span class="line"></span><span class="eyebrow">Disciplinas</span></div>
+        <h2 class="split">Encuentra <em>tu</em> forma de moverte.</h2>
+      </div>
+      <p class="lead rv">Técnica clásica, expresión contemporánea, energía urbana y la magia de los aéreos. Pasa el cursor por cada tarjeta para conocer más.</p>
+    </div>
+    <div class="disc-grid">
+      <article class="card tilt rv"><div class="ph"><img src="ballet-morado.jpg" alt="Ballet" style="object-position:12% center"></div><div class="icon"><img src="ic-ballet.jpg" alt=""></div><div class="body"><small>Técnica clásica</small><h3>Ballet</h3><p>La base de todo: postura, colocación, musicalidad y disciplina. Barra, centro y diagonales.</p></div></article>
+      <article class="card tilt rv rv-d1"><div class="ph"><img src="contemp.jpg" alt="Danza contemporánea"></div><div class="icon"><img src="ic-contemp.jpg" alt=""></div><div class="body"><small>Expresión</small><h3>Contemporáneo</h3><p>Trabajo de piso, peso, respiración y libertad de movimiento para contar historias con el cuerpo.</p></div></article>
+      <article class="card tilt rv rv-d2"><div class="ph"><img src="clases.jpg" alt="Jazz" style="object-position:center 50%"></div><div class="icon"><img src="ic-aerea.jpg" alt=""></div><div class="body"><small>Energía y estilo</small><h3>Jazz</h3><p>Giros, saltos y coreografía con mucha actitud. Ideal para crecer en escenario.</p></div></article>
+      <article class="card tilt rv rv-d3"><div class="ph"><img src="jazz-sala.jpg" alt="Hip-Hop" style="object-position:40% center"></div><div class="icon"><img src="ic-hiphop.jpg" alt=""></div><div class="body"><small>Urbano</small><h3>Hip-Hop</h3><p>Groove, bases urbanas y freestyle. Ritmo, flow y mucha personalidad.</p></div></article>
+      <article class="card tilt rv"><div class="ph"><img src="acro.jpg" alt="Acrodance"></div><div class="icon"><img src="ic-acro.jpg" alt=""></div><div class="body"><small>Acrobacia + danza</small><h3>Acrodance</h3><p>Flexibilidad, fuerza y elementos acrobáticos integrados a la danza, siempre con seguridad.</p></div></article>
+      <article class="card tilt rv rv-d1"><div class="ph"><img src="aro.jpg" alt="Aro y trapecio"></div><div class="icon"><img src="logo.jpg" alt=""></div><div class="body"><small>Aéreos</small><h3>Aro y Trapecio</h3><p>Figuras, giros y transiciones suspendidas en el aire. Fuerza y elegancia a otro nivel.</p></div></article>
+      <article class="card tilt rv rv-d2"><div class="ph"><img src="telas.jpg" alt="Danza aérea en telas"></div><div class="icon"><img src="ic-aerea.jpg" alt=""></div><div class="body"><small>Aéreos</small><h3>Danza Aérea</h3><p>Telas aéreas: subidas, llaves y caídas. Porque cada caída también forma parte del vuelo.</p></div></article>
+      <article class="card tilt rv rv-d3"><div class="ph"><img src="estudio-piso.jpg" alt="Capoeira" style="object-position:30% center"></div><div class="icon"><img src="ic-capoeira.jpg" alt=""></div><div class="body"><small>Arte marcial + música</small><h3>Capoeira</h3><p>Ginga, patadas, acrobacias y ritmo brasileño. Coordinación y condición física jugando.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDIO -->
+<section class="sec" id="estudio" style="padding-top:0">
+  <div class="wrap studio">
+    <div class="studio-imgs">
+      <div class="a clip"><img data-par="0.08" src="jazz-sala.jpg" alt="Salón principal"></div>
+      <div class="b clip"><img data-par="-0.06" src="telas-sil.jpg" alt="Área de aéreos"></div>
+      <div class="badge">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text fill="#e6cf9c" font-family="Montserrat" font-size="15" letter-spacing="6"><textPath href="#circ">DIEZ • CERO • SIETE • DANCE STUDIO • </textPath></text></svg>
+        <div class="c"><img src="logo.jpg" alt=""></div>
+      </div>
+    </div>
+    <div>
+      <div class="meta rv" style="display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem"><span class="num">N° 02</span><span style="width:48px;height:1px;background:var(--magenta2)"></span><span class="eyebrow">El estudio</span></div>
+      <h2 class="split">Un espacio hecho para <em>volar</em>.</h2>
+      <p class="lead rv" style="margin-top:1.4rem">Salones amplios con barras y luz, una zona de aéreos con telas, aros y trapecio, y área de acrobacia con colchones de seguridad. Todo pensado para que entrenes con técnica, cuidado y mucha energía.</p>
+      <blockquote class="quote rv">“No solo es bailar.”</blockquote>
+      <div class="feat">
+        <div class="rv"><b>Salón de piso</b>Barras, espejo y luz para ballet, jazz y contemporáneo.</div>
+        <div class="rv rv-d1"><b>Zona aérea</b>Telas, aro y trapecio con altura y anclajes.</div>
+        <div class="rv rv-d2"><b>Acrobacia</b>Colchones y tumbling para acrodance.</div>
+        <div class="rv rv-d3"><b>Escenario</b>Funciones y shows cada temporada.</div>
+      </div>
+      <a href="#galeria" class="link-u rv">Conoce el estudio →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section class="sec light" id="horarios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="meta rv"><span class="num" style="color:var(--magenta)">N° 03</span><span class="line" style="background:var(--magenta)"></span><span class="eyebrow">La semana</span></div>
+        <h2 class="split">Tu semana en <em>1007</em>.</h2>
+      </div>
+      <p class="lead rv">Elige el día y encuentra tu clase. Todos los niveles son bienvenidos.</p>
+    </div>
+    <div class="sched-wrap">
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <ul class="sched" id="sched"></ul>
+        <p class="sched-note">* Horario de referencia — actualízalo con el horario oficial del estudio.</p>
+      </div>
+      <div class="sched-img clip"><img src="contemp.jpg" alt="Clase en 1007"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RUTA -->
+<section class="sec" id="ruta">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="meta rv"><span class="num">N° 04</span><span class="line"></span><span class="eyebrow">Niveles</span></div>
+        <h2 class="split">Paso a paso, <em>con técnica</em>.</h2>
+      </div>
+      <a href="#faq" class="link-u rv">¿En qué nivel empiezo? →</a>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><small>Peques</small><h3>Iniciación</h3><p>Juego, coordinación, ritmo y primeros pasos de técnica en un ambiente seguro y divertido.</p></div>
+      <div class="step rv rv-d1"><div class="n">02</div><small>Infantil y juvenil</small><h3>Formación</h3><p>Técnica por disciplina, flexibilidad y fuerza. Primeras coreografías y presentaciones.</p></div>
+      <div class="step rv rv-d2"><div class="n">03</div><small>Juvenil y adultos</small><h3>Avanzado</h3><p>Repertorio, aéreos de mayor dificultad y preparación para concursos.</p></div>
+      <div class="step rv rv-d3"><div class="n">04</div><small>Escenario</small><h3>Compañía</h3><p>Show performance, funciones de temporada y competencias como “Unidos por la Danza”.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGROS -->
+<section class="sec" id="logros" style="padding-top:0">
+  <div class="wrap wins">
+    <div class="wins-img clip"><img src="medallas.jpg" alt="Alumnas de 1007 con medallas"></div>
+    <div>
+      <div class="meta rv" style="display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem"><span class="num">N° 05</span><span style="width:48px;height:1px;background:var(--magenta2)"></span><span class="eyebrow">Logros</span></div>
+      <h2 class="split">Unidos por la danza, <em>2026</em>.</h2>
+      <p class="lead rv" style="margin-top:1.4rem">Nuestras alumnas subieron al podio y regresaron con medallas a casa. Cada logro es el resultado de horas de ensayo, constancia y un equipo que se apoya.</p>
+      <div class="trophy">
+        <div class="rv"><b>Campeonas</b><span>Unidos por la Danza 2026</span></div>
+        <div class="rv rv-d1"><b>Escenario</b><span>Funciones de temporada</span></div>
+        <div class="rv rv-d2"><b>Comunidad</b><span>#1007DanceLovers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOW -->
+<section class="show" id="show">
+  <div class="show-bg"><img data-par="0.15" src="show-fuego.jpg" alt=""></div>
+  <div class="wrap">
+    <div class="show-card">
+      <div class="meta rv" style="display:flex;gap:1rem;align-items:center;margin-bottom:1.6rem"><span class="num">N° 06</span><span style="width:48px;height:1px;background:var(--magenta2)"></span><span class="eyebrow">Próximo en escena</span></div>
+      <h2 class="split gold-text" style="font-family:var(--sans);font-weight:300">GÉNESIS</h2>
+      <div class="rv"><span class="inv">INVERSA</span></div>
+      <p class="sub rv">Recordar es la respuesta</p>
+      <div id="cd-slot" class="rv"></div>
+      <div class="show-meta rv">
+        <div><b>Recinto</b>Gran Recinto</div>
+        <div><b>Presenta</b>1007 Dance Studio</div>
+        <div><b>Elenco</b>Todas las disciplinas</div>
+      </div>
+      <a href="#contacto" class="btn btn-gold magnet rv">Boletos e información <span class="arr">→</span></a>
+    </div>
+    <div class="show-thumbs">
+      <div style="--r:-6deg"><img src="genesis.jpg" alt="Póster Génesis"></div>
+      <div style="--r:5deg"><img src="recinto.jpg" alt="Gran Recinto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec film-sec" id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="meta rv"><span class="num">N° 07</span><span class="line"></span><span class="eyebrow">Videos</span></div>
+        <h2 class="split">1007 en <em>movimiento</em>.</h2>
+      </div>
+      <p class="lead rv">Escenario, telas, ballet y show. Toca cualquier cuadro para verlo en grande.</p>
+    </div>
+  </div>
+  <div class="film r1"><div class="f-row" id="frow1"><div class="frame" data-n="1007 · TELAS" data-v="s1"><video data-v="s1" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · SHOW" data-v="s2"><video data-v="s2" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · BALLET" data-v="s3"><video data-v="s3" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · AÉREOS" data-v="s4"><video data-v="s4" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · TELAS" data-v="s1"><video data-v="s1" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · SHOW" data-v="s2"><video data-v="s2" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · BALLET" data-v="s3"><video data-v="s3" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · AÉREOS" data-v="s4"><video data-v="s4" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div></div></div>
+  <div class="film r2"><div class="f-row" id="frow2"><div class="frame" data-n="1007 · ESCENARIO" data-v="s5"><video data-v="s5" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · BALLET" data-v="s6"><video data-v="s6" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · TELAS" data-v="s7"><video data-v="s7" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · SHOW" data-v="s8"><video data-v="s8" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · ESCENARIO" data-v="s5"><video data-v="s5" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · BALLET" data-v="s6"><video data-v="s6" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · TELAS" data-v="s7"><video data-v="s7" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div><div class="frame" data-n="1007 · SHOW" data-v="s8"><video data-v="s8" muted loop playsinline autoplay preload="auto"></video><div class="pl"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div></div></div>
+  <div class="wrap" style="margin-top:2.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center">
+    <p class="lead" style="margin:0">Más reels en nuestro Instagram <b style="color:var(--pink)">@1007dancestudio</b></p>
+    <a class="btn btn-gold magnet" href="https://www.instagram.com/1007dancestudio/reels/" target="_blank" rel="noopener">Ver todos los reels <span class="arr">↗</span></a>
+  </div>
+</section>
+
+<!-- FRASES -->
+<section class="phrases" id="frases">
+  <div class="wrap" style="margin-bottom:3rem">
+    <div class="meta rv" style="display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem"><span class="num">N° 08</span><span style="width:48px;height:1px;background:var(--magenta2)"></span><span class="eyebrow">Lo que nos mueve</span></div>
+    <h2 class="split">Frases que <em>bailamos</em>.</h2>
+  </div>
+  <div class="ph-row" id="phrow">
+    <div class="phrase"><img src="aereas-sala.jpg" alt=""><small>Manifiesto</small><p>No solo es bailar.</p></div>
+    <div class="phrase"><img src="telas-sil.jpg" alt=""><small>Danza aérea</small><p>Cada caída también forma parte del vuelo.</p></div>
+    <div class="phrase"><img src="contemp.jpg" alt=""><small>#1007DanceLovers</small><p>Me duele más no ir a clase de danza.</p></div>
+    <div class="phrase"><img src="ballet-morado.jpg" alt=""><small>Diez • Cero • Siete</small><p>Amor por la técnica, pasión por la danza.</p></div>
+    <div class="phrase"><img src="recinto.jpg" alt=""><small>Génesis</small><p>Recordar es la respuesta.</p></div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="meta rv"><span class="num">N° 09</span><span class="line"></span><span class="eyebrow">Galería</span></div>
+        <h2 class="split">La vida en <em>el estudio</em>.</h2>
+      </div>
+      <p class="lead rv">Ensayos, clases, funciones y competencias. Toca cualquier foto para verla en grande.</p>
+    </div>
+    <div class="gal" id="gal">
+      <figure class="rv"><img src="noesbailar.jpg" alt="No solo es bailar"></figure>
+      <figure class="rv"><img src="estudio-piso.jpg" alt="Clase de piso"></figure>
+      <figure class="rv"><img src="acro.jpg" alt="Acrodance"></figure>
+      <figure class="rv"><img src="telas-sil.jpg" alt="Telas aéreas"></figure>
+      <figure class="rv"><img src="medallas.jpg" alt="Medallas"></figure>
+      <figure class="rv"><img src="ballet-morado.jpg" alt="Ballet"></figure>
+      <figure class="rv"><img src="telas.jpg" alt="Danza aérea"></figure>
+      <figure class="rv"><img src="clases.jpg" alt="Jazz" style="object-position:center 50%"></figure>
+      <figure class="rv"><img src="contemp.jpg" alt="Contemporáneo"></figure>
+      <figure class="rv"><img src="disco.jpg" alt="Show"></figure>
+      <figure class="rv"><img src="aereas-sala.jpg" alt="Zona aérea"></figure>
+      <figure class="rv"><img src="clases.jpg" alt="Ballet, jazz y contemporáneo"></figure>
+    </div>
+    <div class="ig-row">
+      <p class="lead" style="margin:0">Síguenos y sé parte de <b style="color:var(--gold2)">#1007DanceLovers</b></p>
+      <a class="btn btn-line magnet" href="https://www.instagram.com/1007dancestudio/" target="_blank" rel="noopener">@1007dancestudio <span class="arr">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec light" id="faq">
+  <div class="wrap faq-wrap">
+    <div>
+      <div class="meta rv" style="display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem"><span class="num" style="color:var(--magenta)">N° 10</span><span style="width:48px;height:1px;background:var(--magenta)"></span><span class="eyebrow">Preguntas</span></div>
+      <h2 class="split">Antes de tu <em>primera clase</em>.</h2>
+      <p class="lead rv" style="margin-top:1.4rem">¿Tienes otra duda? Escríbenos por WhatsApp o Instagram y con gusto te ayudamos.</p>
+      <a href="#contacto" class="btn btn-gold magnet rv" style="margin-top:2rem">Agenda tu clase muestra <span class="arr">→</span></a>
+    </div>
+    <div class="faq">
+      <details><summary>¿Necesito experiencia previa?<i></i></summary><div class="ans"><p>No. Tenemos grupos de iniciación en todas las disciplinas y te ubicamos en el nivel ideal después de tu clase muestra.</p></div></details>
+      <details><summary>¿Desde qué edad pueden entrar?<i></i></summary><div class="ans"><p>Tenemos grupos para peques, infantil, juvenil y adultos. Pregúntanos por la edad mínima de cada disciplina.</p></div></details>
+      <details><summary>¿Qué ropa debo llevar?<i></i></summary><div class="ans"><p>Ropa cómoda que permita moverte. Para ballet, leotardo y zapatillas; para aéreos, ropa ajustada que cubra piernas y axilas, sin joyería.</p></div></details>
+      <details><summary>¿Los aéreos son seguros?<i></i></summary><div class="ans"><p>Sí. Se trabaja con progresión, calentamiento, colchones de seguridad y siempre con supervisión de las maestras y maestros.</p></div></details>
+      <details><summary>¿Puedo tomar más de una disciplina?<i></i></summary><div class="ans"><p>¡Claro! Muchas alumnas combinan ballet con contemporáneo o aéreos. Pregunta por nuestros paquetes.</p></div></details>
+      <details><summary>¿Hay presentaciones o concursos?<i></i></summary><div class="ans"><p>Sí, presentamos funciones de temporada como GÉNESIS y participamos en competencias como “Unidos por la Danza”.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contacto">
+  <div class="cta-bg"><img data-par="0.12" src="aereas-sala.jpg" alt=""></div>
+  <div class="wrap">
+    <div class="big-logo rv"><img src="logo.jpg" alt="1007"></div>
+    <h2 class="split">Tu primera clase <em>te espera</em>.</h2>
+    <p class="lead rv" style="margin:0 auto">Ven a conocer el estudio, prueba una clase y descubre la disciplina que te hace vibrar.</p>
+    <div class="ctas rv">
+      <a href="https://wa.me/520000000000" target="_blank" rel="noopener" class="btn btn-gold magnet">Escríbenos por WhatsApp <span class="arr">→</span></a>
+      <a href="https://maps.app.goo.gl/YAH3yPtWomXFeiFd8" target="_blank" rel="noopener" class="btn btn-line magnet">Cómo llegar ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="brand"><img src="logo.jpg" alt=""><span><b>1007</b><small>Dance Studio</small></span></a>
+        <p class="lead" style="font-size:.92rem;margin-top:1.2rem">DIEZ • CERO • SIETE<br>Amor por la técnica, pasión por la danza.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/1007dancestudio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/520000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3Z"/></svg></a>
+          <a href="https://maps.app.goo.gl/YAH3yPtWomXFeiFd8" target="_blank" rel="noopener" aria-label="Ubicación"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Danza</h4><ul><li><a href="#disciplinas">Ballet</a></li><li><a href="#disciplinas">Contemporáneo</a></li><li><a href="#disciplinas">Jazz</a></li><li><a href="#disciplinas">Hip-Hop</a></li><li><a href="#disciplinas">Capoeira</a></li></ul></div>
+      <div><h4>Aéreos</h4><ul><li><a href="#disciplinas">Danza Aérea</a></li><li><a href="#disciplinas">Aro y Trapecio</a></li><li><a href="#disciplinas">Acrodance</a></li><li><a href="#show">Show Performance</a></li></ul></div>
+      <div><h4>Estudio</h4><ul><li><a href="#horarios">Horarios</a></li><li><a href="#show">Funciones</a></li><li><a href="#videos">Videos</a></li><li><a href="#galeria">Galería</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    </div>
+    <div class="f-big gold-text">1007</div>
+    <div class="f-bot"><span>Propuesta de sitio web para 1007 Dance Studio · Fotos y videos de @1007dancestudio</span><span>Hecho con pasión por la danza ✦</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/520000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.4 12c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<div class="vm" id="vm"><button class="x" aria-label="Cerrar">×</button><div class="box"></div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Cerrar">×</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><button class="nx" aria-label="Siguiente">›</button></div>
+
+<script>
+/* ====== CONFIGURA AQUÍ ======
+   Fecha de la función GÉNESIS (formato 'AAAA-MM-DDTHH:MM'). Déjala en null para mostrar "Fecha por anunciar". */
+const FECHA_SHOW = null; // ej. '2026-12-20T18:00'
+const HORARIO = { // horario de referencia — reemplázalo por el oficial
+  'Lunes':[['16:00','Ballet','Infantil'],['17:00','Danza Aérea','Juvenil'],['18:00','Contemporáneo','Juvenil · Adultos'],['19:00','Hip-Hop','Todos']],
+  'Martes':[['16:00','Acrodance','Infantil'],['17:00','Jazz','Juvenil'],['18:00','Aro y Trapecio','Juvenil · Adultos'],['19:00','Capoeira','Todos']],
+  'Miércoles':[['16:00','Ballet','Peques'],['17:00','Ballet','Juvenil'],['18:00','Danza Aérea','Adultos'],['19:00','Contemporáneo','Adultos']],
+  'Jueves':[['16:00','Acrodance','Juvenil'],['17:00','Jazz','Infantil'],['18:00','Aro y Trapecio','Infantil'],['19:00','Hip-Hop','Juvenil']],
+  'Viernes':[['16:00','Ballet','Infantil'],['17:00','Contemporáneo','Juvenil'],['18:00','Show Performance','Compañía']],
+  'Sábado':[['09:00','Ballet','Peques'],['10:00','Danza Aérea','Todos'],['11:00','Acrodance','Todos'],['12:00','Capoeira','Todos']]
+};
+/* ============================ */
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// loader
+addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');},1500));
+setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');},4000);
+
+// split text into words
+document.querySelectorAll('.split').forEach(el=>{
+  const walk=(node)=>{[...node.childNodes].forEach(n=>{
+    if(n.nodeType===3){const frag=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(' '));return;}
+        const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.appendChild(i);frag.appendChild(w);});
+      n.replaceWith(frag);} else if(n.nodeType===1) walk(n);});};
+  walk(el);
+  el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*0.06)+'s');
+});
+
+// reveal observer
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
+// clip-path hides the element from IntersectionObserver, so watch its parent
+const cio2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll(':scope > .clip').forEach(c=>c.classList.add('in'));cio2.unobserve(e.target);}}),{threshold:.12});
+new Set([...document.querySelectorAll('.clip')].map(c=>c.parentElement)).forEach(p=>cio2.observe(p));
+
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const el=e.target,to=+el.dataset.to,plus=el.dataset.plus,d=1800,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=v.toLocaleString('es-MX')+(plus&&p===1?'+':'');if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);}),{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+// header hide/show + progress + parallax + horizontal phrases
+const hdr=document.getElementById('hdr'),prog=document.getElementById('prog'),phrow=document.getElementById('phrow'),phsec=document.getElementById('frases');
+let lastY=0;const pars=[...document.querySelectorAll('[data-par]')];
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${y/h})`;
+  hdr.classList.toggle('scrolled',y>40);
+  hdr.classList.toggle('hide',y>lastY&&y>400&&!document.body.classList.contains('open'));
+  lastY=y;
+  if(reduce) return;
+  pars.forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight) return;
+    const k=+img.dataset.par;img.style.translate=`0 ${(r.top+r.height/2-innerHeight/2)*-k}px`;});
+  const r=phsec.getBoundingClientRect();
+  if(r.top<innerHeight&&r.bottom>0){const p=(innerHeight-r.top)/(innerHeight+r.height);phrow.style.transform=`translateX(${(0.1-p*0.9)*(phrow.scrollWidth-innerWidth*0.6)*0.6}px)`;}
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+
+// burger
+const burger=document.getElementById('burger');
+burger.onclick=()=>document.body.classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('open')));
+
+// cursor
+const cur=document.querySelector('.cur'),dot=document.querySelector('.cur-dot');
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;});
+(function loop(){cx+=(mx-cx)*.16;cy+=(my-cy)*.16;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.card,.gal figure,summary,.frame').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+
+// magnetic buttons
+if(!reduce) document.querySelectorAll('.magnet').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});
+  b.addEventListener('mouseleave',()=>b.style.transform='');
+});
+
+// tilt cards
+if(!reduce && matchMedia('(hover:hover)').matches) document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`;});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+// horario tabs
+const tabs=document.getElementById('tabs'),sched=document.getElementById('sched');
+function showDay(d){[...tabs.children].forEach(t=>t.classList.toggle('on',t.textContent===d));
+  sched.innerHTML=HORARIO[d].map((r,i)=>`<li style="animation-delay:${i*.08}s"><time>${r[0]}</time><b>${r[1]}</b><span>${r[2]}</span></li>`).join('');}
+Object.keys(HORARIO).forEach(d=>{const b=document.createElement('button');b.className='tab';b.textContent=d;b.onclick=()=>showDay(d);tabs.appendChild(b);});
+const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+showDay(HORARIO[dias[new Date().getDay()]]?dias[new Date().getDay()]:'Lunes');
+
+// countdown
+const slot=document.getElementById('cd-slot');
+if(FECHA_SHOW){
+  slot.innerHTML='<div class="countdown"><div><b id="cd-d">00</b><small>Días</small></div><div><b id="cd-h">00</b><small>Horas</small></div><div><b id="cd-m">00</b><small>Min</small></div><div><b id="cd-s">00</b><small>Seg</small></div></div>';
+  const target=new Date(FECHA_SHOW).getTime();
+  const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));const f=n=>String(n).padStart(2,'0');
+    document.getElementById('cd-d').textContent=f(Math.floor(s/86400));document.getElementById('cd-h').textContent=f(Math.floor(s%86400/3600));
+    document.getElementById('cd-m').textContent=f(Math.floor(s%3600/60));document.getElementById('cd-s').textContent=f(s%60);};
+  tick();setInterval(tick,1000);
+} else slot.innerHTML='<span class="tba">✦ Fecha por anunciar ✦</span>';
+
+// FAQ smooth accordion
+document.querySelectorAll('.faq details').forEach(d=>{
+  const sum=d.querySelector('summary'),ans=d.querySelector('.ans');
+  sum.addEventListener('click',e=>{e.preventDefault();
+    if(d.open){ans.style.height=ans.scrollHeight+'px';requestAnimationFrame(()=>ans.style.height='0');setTimeout(()=>d.open=false,550);}
+    else{document.querySelectorAll('.faq details[open] summary').forEach(s=>s!==sum&&s.click());d.open=true;ans.style.height=ans.scrollHeight+'px';setTimeout(()=>ans.style.height='auto',560);}
+  });
+});
+
+// lightbox
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),gimgs=[...document.querySelectorAll('#gal img')];let gi=0;
+const openLb=i=>{gi=(i+gimgs.length)%gimgs.length;lbImg.src=gimgs[gi].src;lbImg.alt=gimgs[gi].alt;lb.classList.add('on');};
+gimgs.forEach((im,i)=>im.parentElement.addEventListener('click',()=>openLb(i)));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.pv').onclick=e=>{e.stopPropagation();openLb(gi-1);};
+lb.querySelector('.nx').onclick=e=>{e.stopPropagation();openLb(gi+1);};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on');});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')openLb(gi+1);if(e.key==='ArrowLeft')openLb(gi-1);});
+
+// videos: build blob URLs from embedded data, play only when visible
+const VSRC={};
+for (const [k,b64] of Object.entries(window.VIDS||{})){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);VSRC[k]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}
+const vids=[...document.querySelectorAll('video[data-v]')];
+vids.forEach(v=>{v.src=VSRC[v.dataset.v]||(''+v.dataset.v+'.mp4');v.muted=true;});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else v.pause();}),{threshold:0.05});
+vids.forEach(v=>vio.observe(v));
+// film strips move with scroll, opposite directions
+const fr1=document.getElementById('frow1'),fr2=document.getElementById('frow2'),fsec=document.getElementById('videos');
+function filmScroll(){const r=fsec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const p=(innerHeight-r.top)/(innerHeight+r.height), w=fr1.scrollWidth/2;
+  fr1.style.transform=`translateX(${-p*w*0.9}px)`; fr2.style.transform=`translateX(${-w*0.9+p*w*0.9}px)`;}
+addEventListener('scroll',()=>requestAnimationFrame(filmScroll),{passive:true});filmScroll();
+// hero panels drift on scroll
+const hvs=[...document.querySelectorAll('.hv')];
+addEventListener('scroll',()=>{if(reduce||scrollY>innerHeight*1.2)return;hvs.forEach((h,i)=>h.style.translate=`0 ${scrollY*(i%2?-0.12:0.18)}px`);},{passive:true});
+// modal player
+const vm=document.getElementById('vm'),vbox=vm.querySelector('.box');
+document.querySelectorAll('.frame').forEach(f=>f.addEventListener('click',()=>{vbox.innerHTML=`<video src="${VSRC[f.dataset.v]||(''+f.dataset.v+'.mp4')}" muted loop playsinline autoplay controls></video>`;vm.classList.add('on');}));
+const closeVm=()=>{vm.classList.remove('on');setTimeout(()=>vbox.innerHTML='',450);};
+vm.querySelector('.x').onclick=closeVm;
+vm.addEventListener('click',e=>{if(e.target===vm)closeVm();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('on'))closeVm();});
+</script>
+</body>
+</html>
